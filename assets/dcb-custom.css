@@ -172,3 +172,10 @@ footer jumbo-text {
 .dialog-modal {
   box-shadow: 0 0 40px rgb(31 31 31 / 0.08);
 }
+
+/* Footer / password-page logo blocks use the same white PNG — flip to charcoal
+   so it shows on the white background. */
+.logo-block__image-wrapper img,
+.logo-section__image-wrapper img {
+  filter: invert(1) brightness(0.12);
+}
