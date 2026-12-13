@@ -33,9 +33,25 @@
     v.dataset.dcbAutoplay = '1';
     if (v.preload === 'none' || v.preload === 'metadata') v.preload = 'auto';
     ['loadedmetadata', 'canplay'].forEach((ev) => v.addEventListener(ev, () => tryPlay(v)));
-    // Reveal over the poster once past the opening black frames.
+    // Reveal over the poster only once the video shows real picture:
+    // many clips open on black frames, which would look like a dead hero.
+    const probe = document.createElement('canvas');
+    probe.width = 16;
+    probe.height = 9;
+    const ctx = probe.getContext('2d', { willReadFrequently: true });
+    const hasPicture = () => {
+      try {
+        ctx.drawImage(v, 0, 0, 16, 9);
+        const d = ctx.getImageData(0, 0, 16, 9).data;
+        let sum = 0;
+        for (let i = 0; i < d.length; i += 4) sum += d[i] + d[i + 1] + d[i + 2];
+        return sum / (d.length / 4) / 3 > 28;
+      } catch (e) {
+        return v.currentTime > 2; // cross-origin source: fall back to time
+      }
+    };
     const reveal = () => {
-      if (v.currentTime > 0.15) {
+      if (v.currentTime > 0.1 && hasPicture()) {
         v.classList.add('is-playing');
         v.removeEventListener('timeupdate', reveal);
       }

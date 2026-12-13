@@ -4,7 +4,8 @@
     the video in once it is actually playing (its first frames are black).
   - Serves an MP4 rendition at or below `max_height` (default 720p) instead
     of the 1080p/7 Mbps file, so it starts much faster on mobile data.
-  Usage: render 'dcb-bg-video', video: section.settings.video_1, class: 'hero__media', testid: '...'
+  Usage: render 'dcb-bg-video', video: section.settings.video_1, poster_image: section.settings.image_1, class: 'hero__media', testid: '...'
+  poster_image is optional; without it the video's own preview frame is used.
 {% endcomment %}
 {%- liquid
   assign max_h = max_height | default: 720
@@ -27,9 +28,10 @@
   endif
 -%}
 {%- if best -%}
-  {%- if video.preview_image -%}
+  {%- assign poster = poster_image | default: video.preview_image -%}
+  {%- if poster -%}
     {{
-      video.preview_image
+      poster
       | image_url: width: 2400
       | image_tag:
         class: 'dcb-bgv__poster',
