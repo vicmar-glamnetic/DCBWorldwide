@@ -33,9 +33,9 @@
     v.dataset.dcbAutoplay = '1';
     if (v.preload === 'none' || v.preload === 'metadata') v.preload = 'auto';
     ['loadedmetadata', 'canplay'].forEach((ev) => v.addEventListener(ev, () => tryPlay(v)));
-    // Reveal over the poster only once real motion is under way.
+    // Reveal over the poster once past the opening black frames.
     const reveal = () => {
-      if (v.currentTime > 0.6) {
+      if (v.currentTime > 0.15) {
         v.classList.add('is-playing');
         v.removeEventListener('timeupdate', reveal);
       }
