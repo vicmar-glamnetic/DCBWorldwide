@@ -1,0 +1,380 @@
+{% comment %}
+  DCB footer — editorial footer for the footer group.
+  Row 1: brand + newsletter | Shop menu | Help menu | Visit | Contact
+  Row 2: oversized italic serif wordmark
+  Row 3: copyright, socials, payment icons
+{% endcomment %}
+
+{%- assign s = section.settings -%}
+
+<footer
+  class="dcb-footer color-{{ s.color_scheme }}"
+  style="--dcb-foot-pad-top: {{ s.padding_top }}px;"
+>
+  <div class="dcb-footer__wrap">
+    <div class="dcb-footer__top">
+      <div class="dcb-footer__brand">
+        <a href="{{ routes.root_url }}" class="dcb-footer__logo" aria-label="{{ shop.name }}">
+          {%- if settings.logo != blank -%}
+            {{
+              settings.logo
+              | image_url: height: 80
+              | image_tag: height: 32, class: 'dcb-footer__logo-img', alt: shop.name
+            }}
+          {%- else -%}
+            <span class="dcb-footer__logo-text">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+        {%- if s.brand_text != blank -%}
+          <p class="dcb-footer__tagline">{{ s.brand_text }}</p>
+        {%- endif -%}
+
+        {%- if s.show_newsletter -%}
+          {%- form 'customer', id: 'DcbFooterNewsletter', class: 'dcb-footer__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label for="DcbFooterEmail" class="dcb-footer__label">{{ s.newsletter_heading }}</label>
+            {%- if form.posted_successfully? -%}
+              <p class="dcb-footer__note" role="status">Thanks for subscribing.</p>
+            {%- else -%}
+              <div class="dcb-footer__field">
+                <input
+                  id="DcbFooterEmail"
+                  type="email"
+                  name="contact[email]"
+                  autocomplete="email"
+                  placeholder="Email address"
+                  required
+                >
+                <button type="submit" aria-label="Subscribe">&rarr;</button>
+              </div>
+              {%- if form.errors -%}
+                <p class="dcb-footer__note" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+
+      {%- if s.menu_shop != blank -%}
+        <nav class="dcb-footer__col" aria-label="{{ s.menu_shop_heading | escape }}">
+          <p class="dcb-footer__heading">{{ s.menu_shop_heading }}</p>
+          <ul role="list">
+            {%- for link in s.menu_shop.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if s.menu_help != blank -%}
+        <nav class="dcb-footer__col" aria-label="{{ s.menu_help_heading | escape }}">
+          <p class="dcb-footer__heading">{{ s.menu_help_heading }}</p>
+          <ul role="list">
+            {%- for link in s.menu_help.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if s.visit_text != blank -%}
+        <div class="dcb-footer__col">
+          <p class="dcb-footer__heading">{{ s.visit_heading }}</p>
+          <div class="dcb-footer__rte">{{ s.visit_text }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- if s.contact_text != blank -%}
+        <div class="dcb-footer__col">
+          <p class="dcb-footer__heading">{{ s.contact_heading }}</p>
+          <div class="dcb-footer__rte">{{ s.contact_text }}</div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if s.wordmark != blank -%}
+      <p class="dcb-footer__wordmark" aria-hidden="true">{{ s.wordmark }}</p>
+    {%- endif -%}
+
+    <div class="dcb-footer__bottom">
+      <p class="dcb-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+
+      <ul class="dcb-footer__social" role="list">
+        {%- if s.instagram != blank -%}
+          <li>
+            <a href="{{ s.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if s.facebook != blank -%}
+          <li>
+            <a href="{{ s.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if s.tiktok != blank -%}
+          <li>
+            <a href="{{ s.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.6c-1.4.1-2.6-.3-3.9-1.1v5.6c0 4.4-4.8 6.9-8.3 4.4-2.3-1.6-2.8-5-1.1-7.2 1.2-1.5 3.1-2.2 5-1.8v2.8c-.4-.1-.8-.2-1.2-.2-1.5 0-2.5 1.4-2.1 2.8.5 1.7 2.9 2.1 3.9.6.3-.4.4-.9.4-1.4V3h3.4z"/></svg>
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+
+      {%- if s.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="dcb-footer__pay" role="list" aria-label="Payment methods">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'dcb-footer__pay-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .dcb-footer {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .dcb-footer__wrap {
+    max-width: var(--page-width, 1600px);
+    margin-inline: auto;
+    padding: var(--dcb-foot-pad-top, 80px) var(--page-margin, 20px) 28px;
+  }
+
+  .dcb-footer__top {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media screen and (min-width: 990px) {
+    .dcb-footer__top {
+      grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+      gap: clamp(32px, 4vw, 64px);
+    }
+  }
+
+  .dcb-footer__brand {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 18px;
+    align-content: start;
+    max-width: 380px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .dcb-footer__brand {
+      grid-column: auto;
+    }
+  }
+
+  .dcb-footer__logo-img {
+    display: block;
+    height: 32px;
+    width: auto;
+    filter: invert(1) brightness(0.12);
+  }
+
+  .dcb-footer__logo-text {
+    font-family: var(--font-heading--family);
+    font-size: 28px;
+  }
+
+  .dcb-footer__tagline {
+    margin: 0;
+    font-family: var(--font-accent--family);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--color-foreground-heading);
+  }
+
+  .dcb-footer__form {
+    display: grid;
+    gap: 10px;
+  }
+
+  .dcb-footer__label,
+  .dcb-footer__heading {
+    margin: 0 0 4px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / 0.55);
+  }
+
+  .dcb-footer__field {
+    display: flex;
+    border-bottom: 1px solid var(--color-foreground);
+  }
+
+  .dcb-footer__field input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-foreground);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .dcb-footer__field button {
+    border: 0;
+    background: transparent;
+    color: var(--color-foreground);
+    font-size: 20px;
+    padding: 0 4px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+
+  .dcb-footer__field button:hover {
+    transform: translateX(4px);
+  }
+
+  .dcb-footer__note {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .dcb-footer__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .dcb-footer__col a,
+  .dcb-footer__rte a {
+    color: var(--color-foreground);
+    text-decoration: none;
+    font-size: 14px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.3s ease;
+  }
+
+  .dcb-footer__col a:hover,
+  .dcb-footer__rte a:hover {
+    background-size: 100% 1px;
+  }
+
+  .dcb-footer__rte {
+    font-size: 14px;
+    line-height: 1.75;
+    color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .dcb-footer__rte > * { margin: 0; }
+
+  .dcb-footer__wordmark {
+    margin: clamp(48px, 7vw, 96px) 0 0;
+    font-family: var(--font-accent--family);
+    font-style: italic;
+    font-size: clamp(64px, 15.5vw, 260px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    color: var(--color-foreground-heading);
+    text-align: center;
+  }
+
+  .dcb-footer__bottom {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .dcb-footer__copy {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .dcb-footer__social,
+  .dcb-footer__pay {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .dcb-footer__social a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-foreground);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .dcb-footer__social a:hover {
+    background: var(--color-foreground);
+    color: var(--color-background);
+    border-color: var(--color-foreground);
+  }
+
+  .dcb-footer__pay {
+    gap: 6px;
+  }
+
+  .dcb-footer__pay-icon {
+    display: block;
+    width: 34px;
+    height: 22px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "DCB footer",
+  "tag": "section",
+  "class": "section-wrapper",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "text", "id": "brand_text", "label": "Brand line", "default": "Step out of comfort. Express through style." },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter label", "default": "Get early access to drops" },
+    { "type": "header", "content": "Menus" },
+    { "type": "text", "id": "menu_shop_heading", "label": "Menu 1 heading", "default": "Shop" },
+    { "type": "link_list", "id": "menu_shop", "label": "Menu 1", "default": "main-menu" },
+    { "type": "text", "id": "menu_help_heading", "label": "Menu 2 heading", "default": "Help" },
+    { "type": "link_list", "id": "menu_help", "label": "Menu 2" },
+    { "type": "header", "content": "Info columns" },
+    { "type": "text", "id": "visit_heading", "label": "Column 3 heading", "default": "Visit" },
+    { "type": "richtext", "id": "visit_text", "label": "Column 3 text" },
+    { "type": "text", "id": "contact_heading", "label": "Column 4 heading", "default": "Contact" },
+    { "type": "richtext", "id": "contact_text", "label": "Column 4 text" },
+    { "type": "header", "content": "Bottom" },
+    { "type": "text", "id": "wordmark", "label": "Large wordmark", "default": "Darth Clothing Brand" },
+    { "type": "url", "id": "instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "facebook", "label": "Facebook URL" },
+    { "type": "url", "id": "tiktok", "label": "TikTok URL" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 24, "max": 160, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "presets": [{ "name": "DCB footer" }]
+}
+{% endschema %}

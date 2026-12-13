@@ -546,3 +546,33 @@ footer h2,
 footer jumbo-text {
   color: #e6e2da;
 }
+
+/* ---------- Product page polish ---------- */
+
+.product-information product-price .price,
+.product-details product-price .price {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-foreground-heading);
+  letter-spacing: 0.02em;
+}
+
+.product-information product-price .compare-at-price {
+  font-size: 15px;
+}
+
+.product-information h1,
+.product-details h1 {
+  font-size: clamp(36px, 3.4vw, 56px) !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em;
+}
+
+media-gallery {
+  --gap: 4px;
+}
+
+media-gallery .product-media-container,
+media-gallery .product-media {
+  background-color: var(--dcb-panel);
+}
