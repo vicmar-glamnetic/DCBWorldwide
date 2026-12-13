@@ -1,0 +1,198 @@
+{% comment %}
+  DCB split feature — two (or three) full-bleed lookbook panels side by side,
+  each with a serif title and a "Shop" link over the photo. Custom DCB section.
+  Image falls back to the chosen collection's image. Stacks on mobile.
+{% endcomment %}
+
+{%- assign s = section.settings -%}
+
+<div
+  class="dcb-split{% if s.full_width %} dcb-split--full{% endif %} spacing-style"
+  style="
+    {%- render 'spacing-style', settings: s %}
+    --dcb-split-ratio: {{ s.aspect_ratio }};
+    --dcb-split-gap: {{ s.gap }}px;
+  "
+>
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign b = block.settings
+      assign c = b.collection
+      assign img = b.image | default: c.featured_image
+      assign title = b.title | default: c.title
+      assign url = b.link | default: c.url | default: routes.all_products_collection_url
+    -%}
+    <a href="{{ url }}" class="dcb-split__panel" {{ block.shopify_attributes }}>
+      <span class="dcb-split__media">
+        {%- if img != blank -%}
+          {{
+            img
+            | image_url: width: 1800
+            | image_tag:
+              loading: 'lazy',
+              widths: '600, 900, 1200, 1800',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              class: 'dcb-split__img',
+              alt: title
+          }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'dcb-split__img dcb-split__img--ph' }}
+        {%- endif -%}
+      </span>
+      <span class="dcb-split__shade" aria-hidden="true"></span>
+      <span class="dcb-split__copy">
+        {%- if b.eyebrow != blank -%}
+          <span class="dcb-split__eyebrow">{{ b.eyebrow }}</span>
+        {%- endif -%}
+        <span class="dcb-split__title">{{ title }}</span>
+        {%- if b.link_label != blank -%}
+          <span class="dcb-split__cta">{{ b.link_label }} <span aria-hidden="true">&rarr;</span></span>
+        {%- endif -%}
+      </span>
+    </a>
+  {%- endfor -%}
+</div>
+
+{% stylesheet %}
+  .dcb-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--dcb-split-gap, 0px);
+    padding-inline: var(--page-margin, 16px);
+  }
+
+  .dcb-split--full {
+    padding-inline: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .dcb-split {
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+  }
+
+  .dcb-split__panel {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--dcb-split-ratio, 4 / 5);
+    color: #fff;
+    text-decoration: none;
+    background: #ece8e1;
+  }
+
+  .dcb-split__media,
+  .dcb-split__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dcb-split__img {
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dcb-split__img--ph {
+    fill: rgb(0 0 0 / 0.15);
+  }
+
+  .dcb-split__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(15 15 15 / 0.55) 0%, rgb(15 15 15 / 0) 45%);
+  }
+
+  .dcb-split__copy {
+    position: absolute;
+    left: clamp(20px, 3vw, 44px);
+    right: clamp(20px, 3vw, 44px);
+    bottom: clamp(20px, 3vw, 44px);
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+
+  .dcb-split__eyebrow {
+    font-family: var(--font-body--family);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .dcb-split__title {
+    font-family: var(--font-heading--family);
+    font-size: clamp(40px, 5vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .dcb-split__cta {
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    border-bottom: 1px solid currentColor;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .dcb-split__panel:hover .dcb-split__img {
+      transform: scale(1.04);
+    }
+  }
+
+  .dcb-split__panel:focus-visible {
+    outline: 2px solid #1f1f1f;
+    outline-offset: 4px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "DCB split lookbook",
+  "tag": "section",
+  "class": "section-wrapper",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Panel",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional. Uses the collection image if empty." },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New season" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Optional. Uses the collection title if empty." },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Optional. Uses the collection if empty." }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": true },
+    { "type": "range", "id": "gap", "label": "Gap between panels", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 4 },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Panel shape",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait" },
+        { "value": "3 / 4", "label": "Tall" }
+      ],
+      "default": "4 / 5"
+    },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "presets": [
+    { "name": "DCB split lookbook", "blocks": [{ "type": "panel" }, { "type": "panel" }] }
+  ]
+}
+{% endschema %}

@@ -2039,23 +2039,72 @@
         "padding-block-start": 96,
         "padding-block-end": 96
       }
+    },
+    "dcb_statement_home": {
+      "type": "dcb-statement",
+      "settings": {
+        "eyebrow": "Darth Clothing Brand · Bacolod City",
+        "heading": "Born in Bacolod. <em>Built for the bold.</em>",
+        "text": "<p>What began as a small project fueled by passion and pop culture is now one of Bacolod's boldest names in fashion.</p>",
+        "link_label": "Shop the collection",
+        "link": "shopify://collections/all",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 120,
+        "padding-block-end": 120
+      }
+    },
+    "dcb_split_home": {
+      "type": "dcb-split-feature",
+      "blocks": {
+        "panel_hoodies": {
+          "type": "panel",
+          "settings": {
+            "collection": "hoodies",
+            "eyebrow": "Heavyweight essentials",
+            "title": "Hoodies",
+            "link_label": "Shop hoodies"
+          }
+        },
+        "panel_bags": {
+          "type": "panel",
+          "settings": {
+            "collection": "bags",
+            "eyebrow": "Carry the brand",
+            "title": "Accessories",
+            "link_label": "Shop bags"
+          }
+        }
+      },
+      "block_order": [
+        "panel_hoodies",
+        "panel_bags"
+      ],
+      "settings": {
+        "full_width": true,
+        "gap": 4,
+        "aspect_ratio": "4 / 5",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
     "slideshow_F6kUPM",
     "hero_rhMed7",
-    "marquee_izzYrQ",
-    "dcb_usp_bar_home",
-    "dcb_categories_home",
+    "dcb_statement_home",
+    "dcb_split_home",
     "product_list_4jqyPz",
-    "dcb_drop_home",
     "media_with_content_eQETLf",
     "product_list_wfV6WC",
+    "dcb_categories_home",
     "media_with_content_aF6TTD",
     "product_list_txFdp7",
-    "section_8zY7P4",
+    "dcb_usp_bar_home",
     "dcb_faq_home",
     "divider_WDCL3k",
-    "section_fyiCcn"
+    "section_fyiCcn",
+    "marquee_izzYrQ",
+    "dcb_drop_home",
+    "section_8zY7P4"
   ]
 }
