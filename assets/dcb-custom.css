@@ -382,3 +382,15 @@ jumbo-text {
   40% { opacity: 1; }
   100% { transform: translateY(10px); opacity: 0; }
 }
+
+/* Soft top shade so the transparent header's white nav stays readable
+   over bright hero photos. */
+.hero__media-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 200px;
+  background: linear-gradient(to bottom, rgb(15 15 15 / 0.45), rgb(15 15 15 / 0));
+  z-index: 2;
+  pointer-events: none;
+}
