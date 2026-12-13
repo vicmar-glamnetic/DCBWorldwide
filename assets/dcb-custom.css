@@ -576,3 +576,16 @@ media-gallery .product-media-container,
 media-gallery .product-media {
   background-color: var(--dcb-panel);
 }
+
+/* ---------- Shopify Inbox "Message us" bubble ----------
+   Sit tight in the corner so it never covers the hero buttons.
+   Shopify exposes these as inheritable custom properties on <shopify-chat>. */
+shopify-chat {
+  --shopify-chat-activator-offset: 20px;
+}
+@media (max-width: 749px) {
+  shopify-chat {
+    --shopify-chat-activator-offset: 14px;
+    --shopify-chat-font-size: 13px;
+  }
+}
