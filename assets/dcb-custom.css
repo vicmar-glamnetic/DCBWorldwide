@@ -394,3 +394,155 @@ jumbo-text {
   z-index: 2;
   pointer-events: none;
 }
+
+/* ==================================================================
+   EDITORIAL LAYER (Dec 2026 v3) — magazine-style luxury.
+   Instrument Serif for headlines (sentence case, large, tight),
+   Inter for UI (small, tracked uppercase). Overrides rules above.
+   ================================================================== */
+
+:root {
+  --dcb-serif: var(--font-heading--family);
+  --dcb-panel: #f5f3ef;
+  --dcb-line: #e6e2da;
+}
+
+/* Serif headlines everywhere: sentence case, generous size, no tracking. */
+h1, .h1, h2, .h2, h3, .h3 {
+  font-family: var(--dcb-serif);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.015em;
+}
+
+/* Eyebrows / small labels stay in tracked sans. */
+.dcb-cats__eyebrow,
+.dcb-faq__eyebrow {
+  font-family: var(--font-body--family);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+/* Hero: oversized serif headline, italic subline. */
+[id*='hero'] h1 {
+  font-family: var(--dcb-serif);
+  font-size: clamp(52px, 8vw, 136px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+[id*='hero'] .text-block p {
+  font-size: clamp(16px, 1.4vw, 20px);
+}
+
+[id*='hero'] .text-block:last-child p,
+[id*='hero'] .text-block + .text-block p {
+  font-family: var(--font-accent--family);
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Section headings (product lists, recommendations): serif, larger. */
+#MainContent [id*='product_list'] h3:not(.h4),
+#MainContent [id*='product_recommendations'] h3:not(.h4),
+#MainContent [id*='product_recommendations'] h2 {
+  font-family: var(--dcb-serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.2vw, 48px);
+  text-transform: none;
+  letter-spacing: -0.015em;
+}
+
+/* Product cards: bigger breathing room, quiet sans captions. */
+product-card .h4,
+product-card h3 {
+  font-family: var(--font-body--family);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+product-card .product-media-container,
+product-card .product-media {
+  background-color: var(--dcb-panel);
+}
+
+/* Category tiles: serif labels, image-led. */
+.dcb-cats__title {
+  font-size: clamp(36px, 4vw, 60px);
+}
+
+.dcb-cats__label {
+  font-family: var(--dcb-serif);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.dcb-cats__head {
+  margin-bottom: 44px;
+}
+
+/* FAQ: serif questions. */
+.dcb-faq__title {
+  font-size: clamp(36px, 4vw, 60px);
+}
+
+.dcb-faq__q {
+  font-family: var(--dcb-serif);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 400;
+}
+
+/* Brand story / media-with-content: large serif statement. */
+[id*='media_with_content'] h2 {
+  font-size: clamp(34px, 3.6vw, 56px);
+  line-height: 1.05;
+}
+
+/* Big display text (jumbo): italic serif, refined rather than heavy. */
+jumbo-text {
+  font-family: var(--font-accent--family) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+}
+
+/* Product page title in serif. */
+.product-details h1,
+.product-information h1 {
+  font-family: var(--dcb-serif);
+  font-size: clamp(32px, 3vw, 48px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: none;
+}
+
+/* Collection / page titles. */
+.template-collection h1,
+.template-page h1,
+.template-search h1,
+.template-list-collections h1 {
+  font-size: clamp(44px, 5vw, 80px);
+}
+
+/* Newsletter heading. */
+footer h2,
+[id*='section_'] h2 {
+  font-family: var(--dcb-serif);
+  text-transform: none;
+}
+
+/* Calmer section dividers. */
+.template-index #MainContent > .shopify-section + .shopify-section {
+  border-block-start-color: transparent;
+}
+
+/* Footer wordmark: soft italic serif signature. */
+footer jumbo-text {
+  color: #e6e2da;
+}

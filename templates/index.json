@@ -684,7 +684,8 @@
         "padding-block-start": 30,
         "padding-block-end": 30,
         "gap_between_elements": 16
-      }
+      },
+      "disabled": true
     },
     "dcb_usp_bar_home": {
       "type": "dcb-usp-bar",
@@ -1973,13 +1974,13 @@
         "tile_bags"
       ],
       "settings": {
-        "subheading": "Explore",
+        "subheading": "The collection",
         "heading": "Shop by category",
         "color_scheme": "scheme-1",
         "columns_desktop": 4,
         "aspect_ratio": "4 / 5",
-        "padding-block-start": 56,
-        "padding-block-end": 56
+        "padding-block-start": 88,
+        "padding-block-end": 88
       }
     },
     "dcb_faq_home": {
@@ -2035,8 +2036,8 @@
         "button_label": "Contact us",
         "button_link": "/pages/contact",
         "color_scheme": "scheme-2",
-        "padding-block-start": 72,
-        "padding-block-end": 72
+        "padding-block-start": 96,
+        "padding-block-end": 96
       }
     }
   },
