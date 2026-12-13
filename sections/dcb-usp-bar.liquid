@@ -43,8 +43,19 @@
     border: 1px solid var(--color-border);
   }
 
-  .dcb-usp__grid--dividers .dcb-usp__item {
+  .dcb-usp__grid--dividers .dcb-usp__item,
+  .dcb-usp__grid--dividers > * {
     background-color: var(--color-background);
+  }
+
+  /* Blocks may be wrapped in a div: let every tile fill its grid row */
+  .dcb-usp__grid > * {
+    display: flex;
+    flex-direction: column;
+  }
+  .dcb-usp__grid .dcb-usp__item {
+    flex: 1 1 auto;
+    height: 100%;
   }
 
   @media screen and (max-width: 749px) {
