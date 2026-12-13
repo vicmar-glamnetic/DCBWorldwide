@@ -297,3 +297,88 @@ jumbo-text {
 #MainContent jumbo-text {
   color: var(--dcb-ink);
 }
+
+/* ---------- Background video (dcb-bg-video snippet) ---------- */
+
+/* Poster photo sits underneath; the video fades in over it once playing,
+   so visitors never see a black or grey box while the file downloads. */
+.dcb-bgv__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.dcb-bgv__video {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.dcb-bgv__video.is-playing {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcb-bgv__video {
+    display: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+/* Editorial hero type: big confident headline, quiet eyebrow + subline. */
+[id*='hero'] .hero h1,
+[id*='hero'] h1 {
+  font-size: clamp(40px, 6.2vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+[id*='hero'] .text-block p {
+  margin: 0;
+}
+
+[id*='hero'] .button,
+[id*='hero'] .button-secondary {
+  min-height: 48px;
+  padding-inline: 28px;
+}
+
+@media screen and (max-width: 749px) {
+  [id*='hero'] .button,
+  [id*='hero'] .button-secondary {
+    width: 100%;
+  }
+}
+
+/* Gentle scroll cue under the hero copy (desktop only). */
+@media screen and (min-width: 990px) and (prefers-reduced-motion: no-preference) {
+  .template-index #MainContent > .shopify-section:first-child {
+    position: relative;
+  }
+
+  .template-index #MainContent > .shopify-section:first-child::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0), rgb(255 255 255 / 0.9));
+    animation: dcb-cue 2.2s var(--dcb-ease) infinite;
+    z-index: 2;
+    pointer-events: none;
+  }
+}
+
+@keyframes dcb-cue {
+  0% { transform: translateY(-10px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(10px); opacity: 0; }
+}

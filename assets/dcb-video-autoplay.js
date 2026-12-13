@@ -5,6 +5,7 @@
 // when scrolled into view, when the tab becomes visible, and on the first
 // user interaction. Pauses offscreen videos to save battery/data.
 (function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const videos = () => document.querySelectorAll('video[autoplay]');
 
   const tryPlay = (v) => {
@@ -32,6 +33,14 @@
     v.dataset.dcbAutoplay = '1';
     if (v.preload === 'none' || v.preload === 'metadata') v.preload = 'auto';
     ['loadedmetadata', 'canplay'].forEach((ev) => v.addEventListener(ev, () => tryPlay(v)));
+    // Reveal over the poster only once real motion is under way.
+    const reveal = () => {
+      if (v.currentTime > 0.6) {
+        v.classList.add('is-playing');
+        v.removeEventListener('timeupdate', reveal);
+      }
+    };
+    v.addEventListener('timeupdate', reveal);
     if (io) io.observe(v);
     tryPlay(v);
   };
