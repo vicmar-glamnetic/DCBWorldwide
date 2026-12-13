@@ -1,0 +1,202 @@
+{% comment %}
+  DCB FAQ — heading on the left, accordion on the right (stacked on mobile).
+  Custom DCB section. Uses native <details> so it works without JS and is
+  keyboard/screen-reader accessible. Optional contact link under the heading.
+{% endcomment %}
+
+{%- assign s = section.settings -%}
+
+<div class="section-background color-{{ s.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ s.color_scheme }} spacing-style dcb-faq"
+  style="{%- render 'spacing-style', settings: s %}"
+>
+  <div class="dcb-faq__intro">
+    {%- if s.subheading != blank -%}
+      <p class="dcb-faq__eyebrow">{{ s.subheading }}</p>
+    {%- endif -%}
+    {%- if s.heading != blank -%}
+      <h2 class="dcb-faq__title h2">{{ s.heading }}</h2>
+    {%- endif -%}
+    {%- if s.text != blank -%}
+      <div class="dcb-faq__text">{{ s.text }}</div>
+    {%- endif -%}
+    {%- if s.button_label != blank -%}
+      <a class="button-secondary dcb-faq__cta" href="{{ s.button_link | default: '/pages/contact' }}">
+        {{- s.button_label -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="dcb-faq__list">
+    {%- for block in section.blocks -%}
+      <details class="dcb-faq__item" {{ block.shopify_attributes }}>
+        <summary class="dcb-faq__q">
+          <span>{{ block.settings.question }}</span>
+          <span class="dcb-faq__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="dcb-faq__a">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .dcb-faq {
+    display: grid;
+    gap: 32px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .dcb-faq {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .dcb-faq__intro {
+      position: sticky;
+      top: calc(var(--header-height, 80px) + 24px);
+    }
+  }
+
+  .dcb-faq__intro {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+
+  .dcb-faq__eyebrow {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / 0.55);
+  }
+
+  .dcb-faq__title {
+    margin: 0;
+  }
+
+  .dcb-faq__text {
+    color: rgb(var(--color-foreground-rgb) / 0.7);
+    max-width: 42ch;
+  }
+
+  .dcb-faq__text > :first-child { margin-top: 0; }
+  .dcb-faq__text > :last-child { margin-bottom: 0; }
+
+  .dcb-faq__cta {
+    margin-top: 8px;
+  }
+
+  .dcb-faq__list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .dcb-faq__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .dcb-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-foreground-heading);
+  }
+
+  .dcb-faq__q::-webkit-details-marker { display: none; }
+
+  .dcb-faq__q:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 4px;
+  }
+
+  .dcb-faq__icon {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  .dcb-faq__icon::before,
+  .dcb-faq__icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.3s ease;
+  }
+
+  .dcb-faq__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .dcb-faq__item[open] .dcb-faq__icon::after {
+    transform: rotate(0deg);
+  }
+
+  .dcb-faq__a {
+    padding: 0 0 22px;
+    max-width: 62ch;
+    color: rgb(var(--color-foreground-rgb) / 0.72);
+    line-height: 1.65;
+  }
+
+  .dcb-faq__a > :first-child { margin-top: 0; }
+  .dcb-faq__a > :last-child { margin-bottom: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dcb-faq__item[open] .dcb-faq__a {
+      animation: dcb-faq-in 0.35s ease;
+    }
+  }
+
+  @keyframes dcb-faq-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "DCB FAQ",
+  "tag": "section",
+  "class": "section-wrapper",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "text", "id": "subheading", "label": "Eyebrow", "default": "Help" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good to know" },
+    { "type": "richtext", "id": "text", "label": "Intro text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Contact us" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 72 }
+  ],
+  "presets": [
+    {
+      "name": "DCB FAQ",
+      "blocks": [{ "type": "question" }, { "type": "question" }, { "type": "question" }]
+    }
+  ]
+}
+{% endschema %}

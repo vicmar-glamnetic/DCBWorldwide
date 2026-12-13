@@ -1773,6 +1773,111 @@
         "padding-block-start": 40,
         "padding-block-end": 40
       }
+    },
+    "dcb_categories_home": {
+      "type": "dcb-category-tiles",
+      "blocks": {
+        "tile_t_shirts": {
+          "type": "tile",
+          "settings": {
+            "collection": "t-shirts",
+            "label": "Tees"
+          }
+        },
+        "tile_hoodies": {
+          "type": "tile",
+          "settings": {
+            "collection": "hoodies",
+            "label": "Hoodies"
+          }
+        },
+        "tile_eyewear": {
+          "type": "tile",
+          "settings": {
+            "collection": "eyewear",
+            "label": "Eyewear"
+          }
+        },
+        "tile_bags": {
+          "type": "tile",
+          "settings": {
+            "collection": "bags",
+            "label": "Bags"
+          }
+        }
+      },
+      "block_order": [
+        "tile_t_shirts",
+        "tile_hoodies",
+        "tile_eyewear",
+        "tile_bags"
+      ],
+      "settings": {
+        "subheading": "Explore",
+        "heading": "Shop by category",
+        "color_scheme": "scheme-1",
+        "columns_desktop": 4,
+        "aspect_ratio": "4 / 5",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "dcb_faq_home": {
+      "type": "dcb-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Yes — orders over ₱3,000 ship free.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I visit your physical store?",
+            "answer": "<p>Yes. Find us at 13th St. Lacson, St. Anne's Bldg., beside RCBC Lacson, Bacolod City. Open Monday–Sunday, 9:00 AM – 8:00 PM.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Check the size options on each product page. Not sure between two sizes? Message us and we'll help you pick the right fit.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What about returns and exchanges?",
+            "answer": "<p>Email <a href=\"mailto:support@dcbworldwide.com\">support@dcbworldwide.com</a> with your order number and we'll walk you through it.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact you?",
+            "answer": "<p>Call or text +63 948 143 0342, email <a href=\"mailto:support@dcbworldwide.com\">support@dcbworldwide.com</a>, or tap “Message us” at the bottom of the page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "subheading": "Help",
+        "heading": "Good to know",
+        "text": "<p>Quick answers to the things people ask us most.</p>",
+        "button_label": "Contact us",
+        "button_link": "/pages/contact",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
     }
   },
   "order": [
@@ -1780,6 +1885,7 @@
     "hero_rhMed7",
     "marquee_izzYrQ",
     "dcb_usp_bar_home",
+    "dcb_categories_home",
     "product_list_4jqyPz",
     "dcb_drop_home",
     "media_with_content_eQETLf",
@@ -1787,6 +1893,7 @@
     "media_with_content_aF6TTD",
     "product_list_txFdp7",
     "section_8zY7P4",
+    "dcb_faq_home",
     "divider_WDCL3k",
     "section_fyiCcn"
   ]
