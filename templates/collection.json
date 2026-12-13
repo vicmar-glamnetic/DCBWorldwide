@@ -55,7 +55,7 @@
         "section_width": "page-width",
         "section_height": "",
         "section_height_custom": 50,
-        "color_scheme": "scheme-8",
+        "color_scheme": "scheme-1",
         "background_media": "none",
         "video_position": "cover",
         "background_image_position": "cover",
@@ -69,7 +69,8 @@
         "gradient_direction": "to top",
         "padding-block-start": 80,
         "padding-block-end": 80
-      }
+      },
+      "disabled": true
     },
     "main-collection": {
       "type": "main-collection",
@@ -255,14 +256,79 @@
         "columns_gap_vertical": 15,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
-        "color_scheme": "scheme-8",
+        "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 24
+      }
+    },
+    "dcb_collection_hero": {
+      "type": "dcb-collection-hero",
+      "settings": {
+        "show_image": true,
+        "show_description": true,
+        "show_count": true,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 56,
+        "padding-block-end": 48
+      }
+    },
+    "dcb_explore": {
+      "type": "dcb-category-tiles",
+      "blocks": {
+        "tile_hoodies": {
+          "type": "tile",
+          "settings": {
+            "collection": "hoodies",
+            "image": "shopify://shop_images/DSC03557-2.jpg",
+            "label": "Hoodies"
+          }
+        },
+        "tile_caps": {
+          "type": "tile",
+          "settings": {
+            "collection": "caps-headwear",
+            "image": "shopify://shop_images/648434291_2116500648891614_1875999899274250759_n.jpg",
+            "label": "Caps"
+          }
+        },
+        "tile_eyewear": {
+          "type": "tile",
+          "settings": {
+            "collection": "eyewear",
+            "image": "shopify://shop_images/viber_image_2026-02-21_14-54-36-819.jpg",
+            "label": "Eyewear"
+          }
+        },
+        "tile_bags": {
+          "type": "tile",
+          "settings": {
+            "collection": "bags",
+            "image": "shopify://shop_images/DSC05678_765daefe-7914-4f73-8742-322033baa9d1.jpg",
+            "label": "Bags"
+          }
+        }
+      },
+      "block_order": [
+        "tile_hoodies",
+        "tile_caps",
+        "tile_eyewear",
+        "tile_bags"
+      ],
+      "settings": {
+        "subheading": "Keep exploring",
+        "heading": "Shop the collection",
+        "color_scheme": "scheme-1",
+        "columns_desktop": 4,
+        "aspect_ratio": "4 / 5",
+        "padding-block-start": 72,
+        "padding-block-end": 88
       }
     }
   },
   "order": [
     "section",
-    "main-collection"
+    "dcb_collection_hero",
+    "main-collection",
+    "dcb_explore"
   ]
 }

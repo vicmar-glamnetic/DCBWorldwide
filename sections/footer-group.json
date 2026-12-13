@@ -198,7 +198,8 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 48,
         "padding-block-end": 48
-      }
+      },
+      "disabled": true
     },
     "utilities": {
       "type": "footer-utilities",
@@ -255,11 +256,36 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 40
+      },
+      "disabled": true
+    },
+    "dcb_footer": {
+      "type": "dcb-footer",
+      "settings": {
+        "brand_text": "Step out of comfort. Express through style.",
+        "show_newsletter": true,
+        "newsletter_heading": "Get early access to drops",
+        "menu_shop_heading": "Shop",
+        "menu_shop": "main-menu",
+        "menu_help_heading": "Help",
+        "menu_help": "footer-menu-quick-links",
+        "visit_heading": "Visit",
+        "visit_text": "<p>13th St. Lacson, St. Anne's Bldg.<br>Beside RCBC Lacson<br>Bacolod City, Philippines<br>Mon–Sun, 9:00 AM – 8:00 PM</p>",
+        "contact_heading": "Contact",
+        "contact_text": "<p><a href=\"mailto:support@dcbworldwide.com\">support@dcbworldwide.com</a><br><a href=\"tel:+639481430342\">+63 948 143 0342</a></p>",
+        "wordmark": "Darth Clothing Brand",
+        "instagram": "https://www.instagram.com/darthclothingbrand/",
+        "facebook": "https://www.facebook.com/darthclothingbrand",
+        "tiktok": "https://www.tiktok.com/@dcb.034",
+        "show_payment_icons": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 88
       }
     }
   },
   "order": [
     "section_9FjKrC",
+    "dcb_footer",
     "footer",
     "utilities"
   ]
