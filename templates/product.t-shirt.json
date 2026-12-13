@@ -652,51 +652,10 @@
         "padding-block-start": 24,
         "padding-block-end": 24
       }
-    },
-    "dcb_faq_product": {
-      "type": "dcb-faq",
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "Do you offer free shipping?",
-            "answer": "<p>Yes — orders over ₱3,000 ship free.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "How do I find my size?",
-            "answer": "<p>Not sure between two sizes? Message us and we'll help you pick the right fit.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "What about returns and exchanges?",
-            "answer": "<p>Email <a href=\"mailto:support@dcbworldwide.com\">support@dcbworldwide.com</a> with your order number and we'll walk you through it.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3"
-      ],
-      "settings": {
-        "subheading": "Help",
-        "heading": "Before you buy",
-        "button_label": "Ask us anything",
-        "button_link": "/pages/contact",
-        "color_scheme": "scheme-2",
-        "padding-block-start": 56,
-        "padding-block-end": 56
-      }
     }
   },
   "order": [
     "product-information",
-    "dcb_faq_product",
     "product_recommendations_UeDczP"
   ]
 }
