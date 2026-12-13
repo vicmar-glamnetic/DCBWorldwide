@@ -334,9 +334,9 @@ jumbo-text {
 /* Editorial hero type: big confident headline, quiet eyebrow + subline. */
 [id*='hero'] .hero h1,
 [id*='hero'] h1 {
-  font-size: clamp(40px, 6.2vw, 96px);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-size: clamp(52px, 8vw, 136px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
