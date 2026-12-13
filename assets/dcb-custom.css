@@ -42,19 +42,6 @@
   }
 }
 
-/* Faint film-grain texture over the whole page for premium tactile depth.
-   Fixed, non-interactive, very low opacity. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 140px 140px;
-}
-
 /* Free-shipping progress bar (rendered inside the cart summary). */
 .dcb-ship {
   display: grid;
@@ -113,8 +100,8 @@ footer jumbo-text {
 }
 
 /* Hairline dividers between homepage sections.
-   With the page flattened to #141414, these #2E2E2E lines give the page
-   its structure (stacked-panel look), echoing the USP bar's grid. */
+   Soft warm-gray hairlines give the white page its structure without
+   adding heavy blocks of color. */
 .template-index #MainContent > .shopify-section + .shopify-section {
   border-block-start: 1px solid var(--color-border);
 }
@@ -142,12 +129,46 @@ footer jumbo-text {
 }
 
 /* White backdrop behind product media.
-   Some product photos are transparent PNGs, so on the dark page they
-   read as "black-backed". A white backdrop only shows through where the
+   Some product photos are transparent PNGs. A white backdrop only shows through where the
    image is actually transparent — opaque/lifestyle photos cover it, so
    they're unaffected. Inherits the card's corner radius via the wrapper. */
 .product-media,
 .product-media-container,
 .product-media__image {
   background-color: #FFFFFF;
+}
+
+/* ------------------------------------------------------------------
+   Light rebrand (Dec 2026): clean white storefront, minimal dark color.
+   ------------------------------------------------------------------ */
+
+/* The logo file is a white PNG. Keep it white over the hero photo
+   (inverse slot), and flip it to near-black on the solid white header. */
+.header-logo__image-container--original .header-logo__image {
+  filter: invert(1) brightness(0.12);
+}
+
+/* Footer wordmark: a quiet light-gray signature instead of a heavy block. */
+footer jumbo-text {
+  color: #d9d6cf;
+  opacity: 1;
+}
+
+/* Subtle lift on hover instead of dark overlays. */
+@media (hover: hover) {
+  .product-card:hover .product-media-container {
+    box-shadow: 0 10px 30px rgb(31 31 31 / 0.06);
+  }
+}
+
+/* Lighter, airier buttons and links. */
+.button {
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* Drawer & popovers: a faint shadow on white rather than a dark one. */
+.cart-drawer__dialog,
+.dialog-modal {
+  box-shadow: 0 0 40px rgb(31 31 31 / 0.08);
 }
