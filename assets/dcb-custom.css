@@ -1,19 +1,147 @@
-/* ------------------------------------------------------------------
-   DCB custom overrides — global tweaks that aren't expressible through
-   theme settings. Keep all bespoke CSS here (loaded after base.css).
-   Colors use Fabric's --color-* scheme vars so they track the theme.
-   ------------------------------------------------------------------ */
+/* ==================================================================
+   DCB custom design layer — loaded after base.css.
+   Direction (Dec 2026 makeover): clean white, minimal, editorial.
+   Charcoal ink on white, warm off-white panels, hairline structure,
+   Inter for UI + headings, Oswald reserved for big display moments.
+   Colors use the theme's --color-* scheme vars where possible.
+   ================================================================== */
 
-/* Price treatment (per brand spec):
-   - regular price: muted
-   - sale price (has a struck original sibling): full emphasis
-   - original/compare-at: hint tone + strikethrough
-   Uses scheme-relative opacity so it adapts on dark and light pages. */
+:root {
+  --dcb-ink: #1f1f1f;
+  --dcb-muted: #6f6c66;
+  --dcb-line: #e8e6e1;
+  --dcb-panel: #f7f6f3;
+  --dcb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--dcb-ink);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--dcb-ink);
+  outline-offset: 3px;
+}
+
+/* Headings: tight, confident, never heavy-black blocks. */
+h1, .h1,
+h2, .h2 {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Buttons ---------- */
+
+.button,
+.button-secondary,
+button.button {
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* ---------- Announcement bar ---------- */
+
+.announcement-bar__text,
+[id*='header_announcements'] p {
+  font-size: 11px !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ---------- Header ---------- */
+
+.header-menu .menu-list__link-title,
+.menu-list--mobile .menu-list__link-title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Hairline under the solid (non-transparent) header. */
+.header:not([transparent]) .header__row,
+.header[data-sticky-state='active'] .header__row {
+  border-bottom: 1px solid var(--dcb-line);
+}
+
+/* The logo file is a white PNG: keep it white over the hero photo
+   (inverse slot), flip it to charcoal on the white header. */
+.header-logo__image-container--original .header-logo__image,
+.logo-block__image-wrapper img,
+.logo-section__image-wrapper img {
+  filter: invert(1) brightness(0.12);
+}
+
+/* ---------- Section headings (product lists etc.) ---------- */
+
+#MainContent [id*='product_list'] h3:not(.h4),
+#MainContent [id*='product_recommendations'] h3:not(.h4),
+#MainContent [id*='product_recommendations'] h2 {
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Product cards ---------- */
+
+product-card .h4,
+product-card h3 {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.45;
+}
+
+product-card .price,
+product-card .compare-at-price {
+  font-size: 13px;
+}
+
+.product-media,
+.product-media-container,
+.product-media__image {
+  background-color: #fff;
+}
+
+.product-badges__badge {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  padding: 4px 8px;
+}
+
+/* ---------- Prices ---------- */
+
 .price {
   color: rgb(var(--color-foreground-rgb) / 0.78);
 }
 
-[ref="priceContainer"]:has(.compare-at-price) .price {
+[ref='priceContainer']:has(.compare-at-price) .price {
   color: var(--color-foreground-heading);
   font-weight: 600;
 }
@@ -23,96 +151,55 @@
   text-decoration: line-through;
 }
 
-/* Branded text selection. */
-::selection {
-  background: var(--color-foreground);
-  color: var(--color-background);
+/* ---------- Product page ---------- */
+
+.product-details h1,
+.product-information h1 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  letter-spacing: 0;
+  line-height: 1.15;
 }
 
-/* Uppercase, tracked buttons for the streetwear look. */
-.button {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.product-details .rte,
+.product-information .rte {
+  color: rgb(var(--color-foreground-rgb) / 0.72);
+  line-height: 1.7;
 }
 
-/* Smooth anchor scrolling, disabled for reduced-motion users. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+/* ---------- Homepage rhythm ---------- */
 
-/* Free-shipping progress bar (rendered inside the cart summary). */
-.dcb-ship {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.dcb-ship__msg {
-  margin: 0;
-  text-align: center;
-  font-size: var(--font-size--sm);
-  color: var(--color-foreground);
-}
-
-.dcb-ship__track {
-  height: 4px;
-  border-radius: 999px;
-  background: rgb(var(--color-foreground-rgb) / 0.15);
-  overflow: hidden;
-}
-
-.dcb-ship__fill {
-  display: block;
-  height: 100%;
-  width: var(--dcb-ship-pct, 0%);
-  background: var(--color-foreground);
-  border-radius: 999px;
-  transition: width 0.4s ease;
-}
-
-/* Footer polish — uppercase Oswald columns, hairline top rule, and the
-   oversized brand wordmark (jumbo-text block, auto full-width as last item). */
-footer .menu__heading,
-footer .menu__item {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-footer.section-wrapper {
-  border-block-start: 1px solid var(--color-border);
-}
-
-footer jumbo-text {
-  display: block;
-  margin-block-start: 28px;
-  color: var(--color-foreground-heading);
-  opacity: 0.9;
-}
-
-/* Header/nav polish — uppercase, tracked nav links for a streetwear feel
-   (desktop menu + mobile drawer). */
-.header-menu .menu-list__link-title,
-.menu-list--mobile .menu-list__link-title {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-/* Hairline dividers between homepage sections.
-   Soft warm-gray hairlines give the white page its structure without
-   adding heavy blocks of color. */
+/* Hairline dividers between homepage sections give structure on white
+   without heavy blocks of color. */
 .template-index #MainContent > .shopify-section + .shopify-section {
-  border-block-start: 1px solid var(--color-border);
+  border-block-start: 1px solid var(--dcb-line);
 }
 
-/* Global scroll-reveal for homepage sections (driven by dcb-inview.js).
-   The hidden initial state is gated on .dcb-motion so no-JS / reduced-motion
-   users are unaffected. First section (hero) is excluded to protect LCP. */
+/* Marquee: quiet, tracked uppercase rather than a loud banner. */
+[id*='marquee'] p {
+  font-size: 13px !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* USP bar: readable labels. */
+.dcb-usp__heading {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.dcb-usp__text {
+  color: var(--dcb-muted);
+}
+
+/* Scroll reveal (driven by dcb-inview.js). Hidden state gated on
+   .dcb-motion so no-JS / reduced-motion users see everything. Hero excluded. */
 .dcb-motion .template-index #MainContent > .shopify-section:not(:first-child) {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s var(--dcb-ease);
 }
 
 .dcb-motion .template-index #MainContent > .shopify-section.is-inview {
@@ -128,54 +215,71 @@ footer jumbo-text {
   }
 }
 
-/* White backdrop behind product media.
-   Some product photos are transparent PNGs. A white backdrop only shows through where the
-   image is actually transparent — opaque/lifestyle photos cover it, so
-   they're unaffected. Inherits the card's corner radius via the wrapper. */
-.product-media,
-.product-media-container,
-.product-media__image {
-  background-color: #FFFFFF;
+/* ---------- Cart ---------- */
+
+.dcb-ship {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
-/* ------------------------------------------------------------------
-   Light rebrand (Dec 2026): clean white storefront, minimal dark color.
-   ------------------------------------------------------------------ */
-
-/* The logo file is a white PNG. Keep it white over the hero photo
-   (inverse slot), and flip it to near-black on the solid white header. */
-.header-logo__image-container--original .header-logo__image {
-  filter: invert(1) brightness(0.12);
+.dcb-ship__msg {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size--sm);
+  color: var(--color-foreground);
 }
 
-/* Footer wordmark: a quiet light-gray signature instead of a heavy block. */
-footer jumbo-text {
-  color: #d9d6cf;
-  opacity: 1;
+.dcb-ship__track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(var(--color-foreground-rgb) / 0.12);
+  overflow: hidden;
 }
 
-/* Subtle lift on hover instead of dark overlays. */
-@media (hover: hover) {
-  .product-card:hover .product-media-container {
-    box-shadow: 0 10px 30px rgb(31 31 31 / 0.06);
-  }
+.dcb-ship__fill {
+  display: block;
+  height: 100%;
+  width: var(--dcb-ship-pct, 0%);
+  background: var(--color-foreground);
+  border-radius: 999px;
+  transition: width 0.4s ease;
 }
 
-/* Lighter, airier buttons and links. */
-.button {
-  letter-spacing: 0.1em;
-  font-weight: 500;
-}
-
-/* Drawer & popovers: a faint shadow on white rather than a dark one. */
 .cart-drawer__dialog,
 .dialog-modal {
   box-shadow: 0 0 40px rgb(31 31 31 / 0.08);
 }
 
-/* Footer / password-page logo blocks use the same white PNG — flip to charcoal
-   so it shows on the white background. */
-.logo-block__image-wrapper img,
-.logo-section__image-wrapper img {
-  filter: invert(1) brightness(0.12);
+/* ---------- Forms ---------- */
+
+input:not([type='checkbox']):not([type='radio']),
+textarea,
+select {
+  transition: border-color 0.2s ease;
+}
+
+input:not([type='checkbox']):not([type='radio']):focus,
+textarea:focus,
+select:focus {
+  border-color: var(--dcb-ink);
+}
+
+/* ---------- Footer ---------- */
+
+footer.section-wrapper {
+  border-block-start: 1px solid var(--dcb-line);
+}
+
+footer .menu__heading,
+footer .menu__item {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+}
+
+footer jumbo-text {
+  display: block;
+  margin-block-start: 28px;
+  color: #e3e0d9;
 }

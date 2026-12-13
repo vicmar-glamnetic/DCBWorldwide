@@ -1,0 +1,45 @@
+{% comment %}
+  DCB background video — lighter than video_tag for decorative loops.
+  - Shows the video's preview image as a poster instantly (no grey flash).
+  - Serves an MP4 rendition at or below `max_height` (default 720p) instead
+    of the 1080p/7 Mbps file, so it starts much faster on mobile data.
+  Usage: render 'dcb-bg-video', video: section.settings.video_1, class: 'hero__media', testid: '...'
+{% endcomment %}
+{%- liquid
+  assign max_h = max_height | default: 720
+  assign best = nil
+  assign best_h = 0
+  assign fallback = nil
+  for s in video.sources
+    if s.mime_type == 'video/mp4'
+      if s.height <= max_h and s.height > best_h
+        assign best = s
+        assign best_h = s.height
+      endif
+      if fallback == nil or s.height < fallback.height
+        assign fallback = s
+      endif
+    endif
+  endfor
+  if best == nil
+    assign best = fallback
+  endif
+-%}
+{%- if best -%}
+  <video
+    class="{{ class }}"
+    {% if testid %}data-testid="{{ testid }}"{% endif %}
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+    disablepictureinpicture
+    {% if video.preview_image %}poster="{{ video.preview_image | image_url: width: 1600 }}"{% endif %}
+    aria-hidden="true"
+  >
+    <source src="{{ best.url }}" type="video/mp4">
+  </video>
+{%- else -%}
+  {{ video | video_tag: poster: nil, autoplay: true, loop: true, controls: false, muted: true, class: class }}
+{%- endif -%}
