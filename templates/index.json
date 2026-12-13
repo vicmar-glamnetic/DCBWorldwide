@@ -1945,11 +1945,11 @@
             "label": "Tees"
           }
         },
-        "tile_hoodies": {
+        "tile_jerseys_sandos": {
           "type": "tile",
           "settings": {
-            "collection": "hoodies",
-            "label": "Hoodies"
+            "collection": "jerseys-sandos",
+            "label": "Jerseys"
           }
         },
         "tile_eyewear": {
@@ -1959,19 +1959,19 @@
             "label": "Eyewear"
           }
         },
-        "tile_bags": {
+        "tile_caps_headwear": {
           "type": "tile",
           "settings": {
-            "collection": "bags",
-            "label": "Bags"
+            "collection": "caps-headwear",
+            "label": "Caps"
           }
         }
       },
       "block_order": [
         "tile_t_shirts",
-        "tile_hoodies",
+        "tile_jerseys_sandos",
         "tile_eyewear",
-        "tile_bags"
+        "tile_caps_headwear"
       ],
       "settings": {
         "subheading": "The collection",
