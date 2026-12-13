@@ -11,6 +11,7 @@
   class="section section--page-width color-{{ s.color_scheme }} spacing-style dcb-faq"
   style="{%- render 'spacing-style', settings: s %}"
 >
+ <div class="dcb-faq__inner">
   <div class="dcb-faq__intro">
     {%- if s.subheading != blank -%}
       <p class="dcb-faq__eyebrow">{{ s.subheading }}</p>
@@ -39,16 +40,17 @@
       </details>
     {%- endfor -%}
   </div>
+ </div>
 </div>
 
 {% stylesheet %}
-  .dcb-faq {
+  .dcb-faq__inner {
     display: grid;
     gap: 32px;
   }
 
   @media screen and (min-width: 990px) {
-    .dcb-faq {
+    .dcb-faq__inner {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: 64px;
       align-items: start;
