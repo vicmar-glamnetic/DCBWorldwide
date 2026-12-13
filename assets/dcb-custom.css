@@ -283,3 +283,17 @@ footer jumbo-text {
   margin-block-start: 28px;
   color: #e3e0d9;
 }
+
+/* ---------- Display type ---------- */
+
+/* Big statement text (jumbo-text) uses the condensed accent face, so it
+   reads as an elegant display line rather than a heavy black block. */
+jumbo-text {
+  font-family: var(--font-accent--family) !important;
+  font-weight: var(--font-accent--weight) !important;
+  font-style: var(--font-accent--style) !important;
+}
+
+#MainContent jumbo-text {
+  color: var(--dcb-ink);
+}
