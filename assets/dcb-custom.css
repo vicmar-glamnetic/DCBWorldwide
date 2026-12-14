@@ -589,3 +589,113 @@ shopify-chat {
     --shopify-chat-font-size: 13px;
   }
 }
+
+/* ---------- Smile "DCB Rewards" launcher ----------
+   Smile and Shopify Inbox both default to the bottom-right corner and stack on
+   top of each other. Move the rewards launcher and its panel to bottom-left.
+   Covers both the "lite" launcher Smile loads first and the full widget. */
+#smile-ui-lite-container,
+#smile-ui-container {
+  right: auto !important;
+  left: 0 !important;
+}
+[id^="smile-ui-lite-"][id$="-frame-container"],
+.smile-launcher-frame-container,
+.smile-panel-frame-container {
+  right: auto !important;
+  left: 20px !important;
+}
+@media (max-width: 749px) {
+  [id^="smile-ui-lite-"][id$="-frame-container"],
+  .smile-launcher-frame-container {
+    left: 14px !important;
+  }
+}
+
+/* ---------- Navbar + dropdowns ---------- */
+
+/* Top-level links: thin underline slides in on hover / when open / active. */
+.header-menu .menu-list__link {
+  position: relative;
+}
+.header-menu .menu-list__link .menu-list__link-title {
+  position: relative;
+  padding-block: 4px;
+}
+.header-menu .menu-list__link .menu-list__link-title::after {
+  content: '';
+  position: absolute;
+  /* match the title's 10px side padding; trailing letter-spacing on the right */
+  left: 10px;
+  right: calc(10px + 0.12em);
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.header-menu .menu-list__link:hover .menu-list__link-title::after,
+.header-menu .menu-list__link[aria-expanded='true'] .menu-list__link-title::after,
+.header-menu .menu-list__link--active .menu-list__link-title::after {
+  transform: scaleX(1);
+}
+
+/* Dropdown panel: hairlines and a soft shadow instead of a flat white block. */
+.header-menu .menu-list__submenu {
+  border-top: 1px solid var(--dcb-line);
+  box-shadow: 0 18px 30px -24px rgba(0, 0, 0, 0.25);
+}
+.header-menu .menu-list__submenu-inner {
+  padding-block: 28px 36px !important;
+}
+
+/* Dropdown links: editorial serif, laid out in a row, muted until hovered. */
+.header-menu .mega-menu__column--span-1 {
+  grid-column: 1 / -1 !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 44px;
+}
+.header-menu .mega-menu__link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-heading--family);
+  font-size: clamp(24px, 2vw, 32px) !important;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--dcb-muted) !important;
+  padding: 2px 0 !important;
+  transition: color 0.2s ease;
+}
+.header-menu .mega-menu__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.header-menu .mega-menu__link:hover,
+.header-menu .mega-menu__link:focus-visible {
+  color: var(--dcb-ink) !important;
+  font-style: italic;
+}
+.header-menu .mega-menu__link:hover::after,
+.header-menu .mega-menu__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Mobile drawer: same serif treatment for the sub-items. */
+.menu-drawer__menu-item--child {
+  font-family: var(--font-heading--family);
+  font-size: 24px !important;
+  letter-spacing: -0.01em;
+}
