@@ -62,10 +62,29 @@
     align-items: end;
   }
 
+  /* With an image: two panels of equal height side by side, a warm
+     off-white text panel and the image, so there's no dead white space. */
+  .dcb-chero:not(.dcb-chero--plain) .dcb-chero__inner {
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .dcb-chero:not(.dcb-chero--plain) .dcb-chero__copy {
+    align-content: end;
+    padding: clamp(28px, 4vw, 64px);
+    background: var(--dcb-panel, #f7f6f3);
+  }
+
   @media screen and (min-width: 750px) {
     .dcb-chero:not(.dcb-chero--plain) .dcb-chero__inner {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-      gap: clamp(40px, 6vw, 96px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      height: clamp(340px, 34vw, 520px);
+    }
+
+    .dcb-chero:not(.dcb-chero--plain) .dcb-chero__media,
+    .dcb-chero:not(.dcb-chero--plain) .dcb-chero__img {
+      height: 100%;
+      aspect-ratio: auto;
     }
   }
 
